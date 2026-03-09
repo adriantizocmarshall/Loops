@@ -11,8 +11,17 @@ namespace Loops
         static void Main(string[] args)
         {
             Console.WriteLine("Guess a number!");
-            int number = Convert.ToInt32(Console.ReadLine()); // Takes user input and converts it to an integer
-            bool isGuessed = number == 12; // Checks if the user guessed the correct number
+            string input = Console.ReadLine();
+            int number;
+
+            // While loop to validate user input is a number
+            while (!int.TryParse(input, out number))
+            {
+                Console.WriteLine("That's not a valid response. Please try again.");
+                input = Console.ReadLine();
+            }
+
+            bool isGuessed = number == 12;
 
             do // Loops until the user guesses the correct number
             {
@@ -41,6 +50,15 @@ namespace Loops
                         Console.WriteLine("You are wrong.");
                         Console.WriteLine("Guess a number!");
                         number = Convert.ToInt32(Console.ReadLine());
+                        if (number != 12)
+                        {
+                            input = Console.ReadLine();
+                            while (!int.TryParse(input, out number))
+                            {
+                                Console.WriteLine("That's not a valid response. Please try again.");
+                                input = Console.ReadLine();
+                            }
+                        }
                         break;
                     }
                 }
